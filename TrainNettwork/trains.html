@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Trains Management</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- TAILWIND -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- BOOTSTRAP ICONS -->
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Railway System</h2>
+
+        <a href="index.html">Dashboard</a>
+
+        <a href="stations.html">Stations</a>
+
+        <a href="routes.html">Routes</a>
+
+        <a href="trains.html">Trains</a>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <div class="header">
+            <h1>Trains Management</h1>
+        </div>
+
+        <!-- ADD TRAIN -->
+
+        <div class="form-container">
+
+            <h2 style="margin-bottom:20px;">
+                Add Train
+            </h2>
+
+            <div class="form-group">
+
+                <select id="trainType">
+
+                    <option value="regional">
+                        Regional
+                    </option>
+
+                    <option value="intercity">
+                        Intercity
+                    </option>
+
+                    <option value="tram">
+                        Tram
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <input
+                    type="number"
+                    id="capacity"
+                    placeholder="Capacity"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <select id="status">
+
+                    <option value="active">
+                        Active
+                    </option>
+
+                    <option value="maintenance">
+                        Maintenance
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button onclick="addTrain()">
+                Add Train
+            </button>
+
+        </div>
+
+        <!-- TRAINS TABLE -->
+
+        <table style="margin-bottom:40px;">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Capacity</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="trainsTable">
+
+            </tbody>
+
+        </table>
+
+        <!-- CIRCULATIONS -->
+
+        <div class="form-container">
+
+            <h2 style="margin-bottom:20px;">
+                Add Circulation
+            </h2>
+
+            <div class="form-group">
+
+                <select id="trainSelect">
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <select id="routeSelect">
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <input
+                    type="datetime-local"
+                    id="departure"
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <input
+                    type="datetime-local"
+                    id="arrival"
+                >
+
+            </div>
+
+            <button onclick="addCirculation()">
+                Add Circulation
+            </button>
+
+        </div>
+
+        <!-- ACTIVE TRAINS TABLE -->
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Train ID</th>
+                    <th>Train Type</th>
+                    <th>Route</th>
+                    <th>Departure</th>
+                    <th>Arrival</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="circulationsTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- JS -->
+
+    <script src="supabase.js"></script>
+
+    <script src="trains.js"></script>
+
+</body>
+
+</html>

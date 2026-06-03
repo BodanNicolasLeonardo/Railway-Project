@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stations Management</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- TAILWIND -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- BOOTSTRAP ICONS -->
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Railway System</h2>
+
+        <a href="index.html">Dashboard</a>
+        <a href="stations.html">Stations</a>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <div class="header">
+            <h1>Stations Management</h1>
+        </div>
+
+        <!-- FORM -->
+
+        <div class="form-container">
+
+            <div class="form-group">
+                <input type="text" id="name" placeholder="Station Name">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="city" placeholder="City">
+            </div>
+
+            <div class="form-group">
+
+                <select id="type">
+
+                    <option value="terminal">Terminal</option>
+
+                    <option value="intermediate">Intermediate</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+                <input type="number" id="lines" placeholder="Number of Lines">
+            </div>
+
+            <button onclick="addStation()">
+                Add Station
+            </button>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Type</th>
+                    <th>Lines</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="stationsTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- JS -->
+
+    <script src="supabase.js"></script>
+
+    <script src="stations.js"></script>
+
+</body>
+
+</html>
